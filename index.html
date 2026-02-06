@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2 Dot Cursor Animation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      cursor: none; /* Hide default cursor */
+    }
+
+    .dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .dot.red {
+      background: red;
+      z-index: 1000;
+    }
+
+    .dot.gray {
+      background: gray;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello 👋 I’m Cursor Tracker </h1>
+
+  <!-- Cursor dots -->
+  <div class="dot red"></div>
+  <div class="dot gray"></div>
+
+  <script>
+    const redDot = document.querySelector(".dot.red");
+    const grayDot = document.querySelector(".dot.gray");
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let grayX = mouseX;
+    let grayY = mouseY;
+
+    // Update mouse position
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      // Red dot (snaps to mouse)
+      redDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+
+      // Gray dot (smoothly follows with delay)
+      grayX += (mouseX - grayX) * 0.08;
+      grayY += (mouseY - grayY) * 0.08;
+      grayDot.style.transform = `translate(${grayX}px, ${grayY}px)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
